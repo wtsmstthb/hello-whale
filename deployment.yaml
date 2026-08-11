@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: hello-whale
+  name: hello-whale
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hello-whale
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: hello-whale
+    spec:
+      containers:
+      - image: hello-whale:latest
+        imagePullPolicy: Never
+        name: hello-whale
+        resources: {}
+status: {}
